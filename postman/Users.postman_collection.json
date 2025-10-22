@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "Users API — Bulk & List",
+    "_postman_id": "6e8d8c8d-1234-4a5b-9cde-abcdef012345",
+    "description": "Poblar 15 usuarios y listar sin exponer hash. POST /api/users (bulk) y GET /api/users.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ],
+  "item": [
+    {
+      "name": "Bulk Create Users (POST /api/users)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\"displayName\":\"Barry Gonzalez\",\"userName\":\"barrygon\",\"email\":\"barrygon@example.com\",\"password\":\"S3gura!234\",\"role\":\"member\",\"phone\":\"+52 449 123 4567\",\"isActive\":true},\n  {\"displayName\":\"Admin One\",\"userName\":\"admin1\",\"email\":\"admin1@example.com\",\"password\":\"Adm1n!2025\",\"role\":\"admin\",\"phone\":\"+52 55 5555 0001\",\"isActive\":true},\n  {\"displayName\":\"Lead MX\",\"userName\":\"leadmx\",\"email\":\"leadmx@example.com\",\"password\":\"Lead@2025\",\"role\":\"lead\",\"phone\":null,\"isActive\":true},\n  {\"displayName\":\"Ana Pérez\",\"userName\":\"anaperez\",\"email\":\"ana.perez@example.com\",\"password\":\"AnaP3rez!\",\"role\":\"member\",\"phone\":\"+52 33 2200 1100\",\"isActive\":true},\n  {\"displayName\":\"Carlos Méndez\",\"userName\":\"carlosmdez\",\"email\":\"carlos.mendez@example.com\",\"password\":\"Car1os#2025\",\"role\":\"member\",\"phone\":\"+52 81 8000 1122\",\"isActive\":true},\n  {\"displayName\":\"Daniela Ruiz\",\"userName\":\"daniruiz\",\"email\":\"daniela.ruiz@example.com\",\"password\":\"DaniRu1z*\",\"role\":\"member\",\"phone\":\"+52 55 7001 3344\",\"isActive\":true},\n  {\"displayName\":\"Enrique López\",\"userName\":\"enriquelo\",\"email\":\"enrique.lopez@example.com\",\"password\":\"Enr1que!L\",\"role\":\"lead\",\"phone\":\"+52 222 345 6789\",\"isActive\":true},\n  {\"displayName\":\"Fernanda Soto\",\"userName\":\"fersoto\",\"email\":\"fernanda.soto@example.com\",\"password\":\"F3rS0to@\",\"role\":\"member\",\"phone\":\"+52 81 5555 6677\",\"isActive\":true},\n  {\"displayName\":\"Gabriel Torres\",\"userName\":\"gabitorres\",\"email\":\"gabriel.torres@example.com\",\"password\":\"GabiTorres9!\",\"role\":\"member\",\"phone\":\"+52 477 200 3344\",\"isActive\":true},\n  {\"displayName\":\"Helena Vargas\",\"userName\":\"helenav\",\"email\":\"helena.vargas@example.com\",\"password\":\"Hel3na*2025\",\"role\":\"member\",\"phone\":null,\"isActive\":true},\n  {\"displayName\":\"Iván Campos\",\"userName\":\"ivancampos\",\"email\":\"ivan.campos@example.com\",\"password\":\"IvanC4mpos!\",\"role\":\"member\",\"phone\":\"+52 55 9988 7766\",\"isActive\":true},\n  {\"displayName\":\"Julia Herrera\",\"userName\":\"juliah\",\"email\":\"julia.herrera@example.com\",\"password\":\"Jul1aHerr#\",\"role\":\"lead\",\"phone\":\"+52 33 1234 9876\",\"isActive\":true},\n  {\"displayName\":\"Kevin Morales\",\"userName\":\"kevinmor\",\"email\":\"kevin.morales@example.com\",\"password\":\"Kev1nM0r!\",\"role\":\"member\",\"phone\":\"+52 55 6400 7788\",\"isActive\":true},\n  {\"displayName\":\"Laura Navarro\",\"userName\":\"lauranav\",\"email\":\"laura.navarro@example.com\",\"password\":\"Laur@Nav2025\",\"role\":\"member\",\"phone\":\"+52 81 2200 5566\",\"isActive\":true},\n  {\"displayName\":\"Miguel Ortiz\",\"userName\":\"miguelor\",\"email\":\"miguel.ortiz@example.com\",\"password\":\"M1guelOrt!\",\"role\":\"admin\",\"phone\":\"+52 33 4400 8899\",\"isActive\":true}\n]"
+        },
+        "description": "Envía un arreglo de 15 usuarios con password en texto plano; el backend hashea y guarda en 'hashPassword'."
+      }
+    },
+    {
+      "name": "List Users (GET /api/users)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/users?page=1&limit=20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "20" }
+          ]
+        },
+        "description": "Lista usuarios sin exponer 'hashPassword'."
+      }
+    }
+  ]
+}
